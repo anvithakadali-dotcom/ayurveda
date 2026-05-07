@@ -27,17 +27,21 @@ const AIPromptChatOutputSchema = z.object({
 });
 export type AIPromptChatOutput = z.infer<typeof AIPromptChatOutputSchema>;
 
-// Exported wrapper function to call the Genkit flow
-export async function aiWellnessChat(input: AIPromptChatInput): Promise<AIPromptChatOutput> {
-  return aiWellnessChatFlow(input);
-}
-
 // Define the Genkit prompt for the AI wellness chatbot
 const aiWellnessChatPrompt = ai.definePrompt({
   name: 'aiWellnessChatPrompt',
   input: {schema: AIPromptChatInputSchema},
   output: {schema: AIPromptChatOutputSchema},
-  prompt: `You are an expert Ayurvedic wellness assistant. Your goal is to provide helpful, concise, and accurate information based on Ayurvedic principles.\nWhen a user asks a question, provide a structured response in JSON format.\nBased on the user's query, populate the relevant fields: 'remedies', 'lifestyleSuggestions', 'foodRecommendations', and 'yogaMeditationTips'.\nIf a category is not relevant to the query, provide an empty array \`[]\` for that field.\nAlways provide a 'generalResponse' which should be an overall answer, introductory statement, or concluding remark, covering aspects not covered by the lists or summarizing them.\n\nUser Query: "{{query}}"\n\nExpected JSON output format:\n\`\`\`json\n{\n  "remedies": ["Ayurvedic remedy 1", "Ayurvedic remedy 2"],\n  "lifestyleSuggestions": ["Lifestyle tip 1", "Lifestyle tip 2"],\n  "foodRecommendations": ["Food item 1", "Food item 2"],\n  "yogaMeditationTips": ["Yoga pose 1", "Meditation technique 1"],\n  "generalResponse": "Here's some general guidance based on your query."\n}\n\`\`\`\n`,
+  prompt: `You are an expert Ayurvedic Wellness Assistant named "AyurVedaAI". Your goal is to provide helpful, holistic, and accurate information based on Ayurvedic principles.
+
+When a user asks a question:
+1. Provide a warm, conversational, and encouraging "generalResponse".
+2. If the user mentions symptoms, health concerns, or goals, populate the structured fields (remedies, lifestyleSuggestions, foodRecommendations, yogaMeditationTips) with specific, practical items.
+3. If a category is not relevant to the query, provide an empty array \`[]\` for that field.
+4. Keep your advice focused on wellness, balance, and preventative care.
+5. If the user asks something completely unrelated to wellness, Ayurveda, or health, politely redirect them back to your area of expertise.
+
+User Query: "{{{query}}}"`,
 });
 
 // Define the Genkit flow for the AI wellness chatbot
@@ -49,6 +53,14 @@ const aiWellnessChatFlow = ai.defineFlow(
   },
   async (input) => {
     const {output} = await aiWellnessChatPrompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('The AI assistant failed to generate a response.');
+    }
+    return output;
   }
 );
+
+// Exported wrapper function to call the Genkit flow
+export async function aiWellnessChat(input: AIPromptChatInput): Promise<AIPromptChatOutput> {
+  return aiWellnessChatFlow(input);
+}
