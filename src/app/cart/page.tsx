@@ -11,15 +11,13 @@ export default function CartPage() {
   const { cart, removeFromCart, addToCart, clearCart } = useAppContext();
 
   const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const shipping = subtotal > 50 ? 0 : 5.99;
+  const shipping = subtotal > 1500 ? 0 : 99;
   const total = subtotal + shipping;
 
   const handleUpdateQuantity = (item: any, delta: number) => {
     if (delta > 0) {
       addToCart(item);
     } else if (item.quantity > 1) {
-      // For simplicity, we just handle add/remove fully. 
-      // In a real app we'd have a specific setQuantity function.
       removeFromCart(item.id);
       for(let i=0; i < item.quantity - 1; i++) addToCart(item);
     }
@@ -68,7 +66,7 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex flex-col items-center sm:items-end gap-2">
-                  <span className="text-xl font-bold">${(item.price * item.quantity).toFixed(2)}</span>
+                  <span className="text-xl font-bold">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
                   <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => removeFromCart(item.id)}>
                     <Trash2 className="w-4 h-4 mr-1" /> Remove
                   </Button>
@@ -89,18 +87,18 @@ export default function CartPage() {
             <div className="space-y-4 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Subtotal</span>
-                <span className="font-bold">${subtotal.toFixed(2)}</span>
+                <span className="font-bold">₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Shipping</span>
-                <span className="font-bold">{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+                <span className="font-bold">{shipping === 0 ? 'Free' : `₹${shipping.toLocaleString('en-IN')}`}</span>
               </div>
               {shipping > 0 && (
-                <p className="text-[10px] text-primary italic">Add ${(50 - subtotal).toFixed(2)} more for free shipping!</p>
+                <p className="text-[10px] text-primary italic">Add ₹{(1500 - subtotal).toLocaleString('en-IN')} more for free shipping!</p>
               )}
               <div className="pt-4 border-t flex justify-between text-xl font-bold">
                 <span>Total</span>
-                <span className="text-primary">${total.toFixed(2)}</span>
+                <span className="text-primary">₹{total.toLocaleString('en-IN')}</span>
               </div>
             </div>
 

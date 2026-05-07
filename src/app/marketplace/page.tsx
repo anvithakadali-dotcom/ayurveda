@@ -135,7 +135,7 @@ export default function MarketplacePage() {
                 </CardContent>
 
                 <CardFooter className="p-6 pt-0 flex justify-between items-center bg-background/30">
-                  <span className="text-xl font-bold">${product.price.toFixed(2)}</span>
+                  <span className="text-xl font-bold">₹{product.price.toLocaleString('en-IN')}</span>
                   <Button size="sm" className="rounded-full gap-2" onClick={() => handleAddToCart(product)}>
                     <ShoppingCart className="w-4 h-4" /> Add to Cart
                   </Button>

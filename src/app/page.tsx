@@ -128,7 +128,7 @@ export default function Home() {
                   </div>
                   <p className="text-sm text-muted-foreground line-clamp-2 mb-4">{product.description}</p>
                   <div className="flex justify-between items-center">
-                    <span className="text-xl font-bold">${product.price.toFixed(2)}</span>
+                    <span className="text-xl font-bold">₹{product.price.toLocaleString('en-IN')}</span>
                     <Link href={`/marketplace`}>
                       <Button size="sm" className="rounded-full">Details</Button>
                     </Link>
