@@ -1,0 +1,40 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-wellness",
+      "description": "A serene person meditating in a lush green garden",
+      "imageUrl": "https://picsum.photos/seed/wellness1/1200/800",
+      "imageHint": "meditation nature"
+    },
+    {
+      "id": "ayurvedic-herbs",
+      "description": "An assortment of fresh Ayurvedic herbs and spices",
+      "imageUrl": "https://picsum.photos/seed/herbs/800/600",
+      "imageHint": "ayurvedic herbs"
+    },
+    {
+      "id": "ashwagandha",
+      "description": "Ashwagandha root and powder",
+      "imageUrl": "https://picsum.photos/seed/ashwagandha/400/400",
+      "imageHint": "ashwagandha herb"
+    },
+    {
+      "id": "triphala",
+      "description": "Triphala powder and dried fruits",
+      "imageUrl": "https://picsum.photos/seed/triphala/400/400",
+      "imageHint": "triphala powder"
+    },
+    {
+      "id": "turmeric",
+      "description": "Turmeric root and vibrant yellow powder",
+      "imageUrl": "https://picsum.photos/seed/turmeric/400/400",
+      "imageHint": "turmeric spice"
+    },
+    {
+      "id": "chyawanprash",
+      "description": "A jar of chyawanprash with a spoon",
+      "imageUrl": "https://picsum.photos/seed/chyawan/400/400",
+      "imageHint": "chyawanprash"
+    }
+  ]
+}
